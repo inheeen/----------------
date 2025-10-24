@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демо версия блока прогресса</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="progress-section">
+            <h1 class="progress-section__title">Progress</h1>
+            <div class="progress-section__container">
+                <!-- Место для прогресса-->
+            </div>
+        </section>
+        <section class="controls-section">
+            <div class="controls-section__value control-group">
+                <input type="number" id="value">
+                <label for="value">Value</label>
+            </div>
+            <div class="controls-section__animate control-group">
+                <label class="control-group__toggle">
+                    <input type="checkbox" id="animate">
+                    <span class="control-group__slider"></span>
+                </label>
+                <span class="control-group__label">Animate</span>
+            </div>
+            <div class="controls-section__hide control-group">
+                <label class="control-group__toggle">
+                    <input type="checkbox" id="hide">
+                    <span class="control-group__slider"></span>
+                </label>
+                <span class="control-group__label">Hide</span>
+            </div>
+        </section>
+    </main>
+    <script src="progress.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

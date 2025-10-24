@@ -1,0 +1,294 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.app {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Вертикальная компоновка по умолчанию (портретная ориентация) */
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.progress-section {
+    text-align: center;
+}
+
+.progress-section__title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 30px;
+}
+
+.progress-section__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+}
+
+.progress-bar {
+    position: relative;
+    display: inline-block;
+}
+
+/* Скрытие прогресс-бара через data-атрибуты */
+.progress-bar[data-visible="false"] {
+    display: none !important;
+}
+
+.progress-bar__svg {
+    display: block;
+    transform: rotate(-90deg);
+}
+
+.progress-bar__background {
+    stroke: #e5e5e7;
+    fill: none;
+}
+
+.progress-bar__fill {
+    stroke: #005BFF;
+    fill: none;
+    transition: stroke-dashoffset 0.3s ease;
+}
+
+.progress-bar__loader {
+    fill: none !important;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    transform-origin: center;
+    transform-box: fill-box;
+}
+
+/* Анимация через data-атрибуты */
+.progress-bar[data-animating="true"] .progress-bar__loader {
+    opacity: 1;
+    animation: loading 3s linear infinite;
+}
+
+.progress-bar[data-animating="false"] .progress-bar__loader {
+    opacity: 0;
+    animation: none;
+}
+
+@keyframes loading {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.controls-section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 240px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 200px;
+}
+
+.control-group__label {
+    font-size: 16px;
+    color: #1d1d1f;
+    font-weight: 500;
+}
+
+.controls-section__value {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.controls-section__value input {
+    border: 1px solid black;
+    border-radius: 28px;
+    padding: 8px 12px;
+    font-size: 16px;
+    max-width:70px;
+    max-height: 28px;
+    text-align: center;
+    outline: none;
+    background: transparent;
+}
+
+.controls-section__value input:focus {
+    border-bottom-color: #0041cc;
+}
+
+.control-group__toggle {
+    position: relative;
+    display: inline-block;
+    width: 80px;
+    height: 28px;
+}
+
+.control-group__toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.control-group__slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #e5e5e7;
+    transition: .3s;
+    border-radius: 28px;
+    max-width: 70px;
+}
+
+.control-group__slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .control-group__slider {
+    background-color: #005BFF;
+}
+
+input:checked + .control-group__slider:before {
+    transform: translateX(42px);
+}
+
+/* Горизонтальная ориентация (ландшафт) */
+@media (min-width: 768px) and (orientation: landscape) {
+    .app {
+        max-width: 800px;
+        padding: 50px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 60px;
+    }
+
+    .progress-section {
+        flex: 1;
+        text-align: center;
+        margin-bottom: 0;
+    }
+
+    .progress-section__title {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .progress-section__container {
+        min-height: 200px;
+    }
+
+    .controls-section {
+        flex: 1;
+        max-width: 300px;
+        gap: 30px;
+    }
+
+    .control-group {
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .controls-section__value {
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .controls-section__value input {
+        width: 100px;
+    }
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 480px) {
+    .app {
+        padding: 30px 20px;
+    }
+    
+    .progress-section__title {
+        font-size: 24px;
+    }
+    
+    .control-group {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .controls-section__value {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .controls-section__value input {
+        width: 100%;
+        margin-top: 5px;
+    }
+    
+    .control-group__toggle {
+        align-self: flex-start;
+    }
+}
+
+/* Дополнительные медиа-запросы для планшетов */
+@media (min-width: 768px) and (orientation: portrait) {
+    .app {
+        max-width: 600px;
+        padding: 50px;
+    }
+    
+    .progress-section__title {
+        font-size: 36px;
+    }
+    
+    .progress-section__container {
+        min-height: 180px;
+    }
+}
+
+/* Убираем скругление линий */
+.progress-bar__fill,
+.progress-bar__loader {
+    stroke-linecap: butt;
+}
