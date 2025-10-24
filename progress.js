@@ -22,42 +22,32 @@ class Progress {
     }
 
     createDOM() {
-    const { size, strokeWidth } = this.options;
-    const radius = (size - strokeWidth) / 2;
-    const circumference = 2 * Math.PI * radius;
-    this.container.innerHTML = `
-        <div class="progress-bar" data-progress-root>
-            <svg class="progress-bar__svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-                <circle class="progress-bar__background"
-                    cx="${size / 2}" cy="${size / 2}" r="${radius}"
-                    stroke-width="${strokeWidth}" />
-                <circle class="progress-bar__fill"
-                    cx="${size / 2}" cy="${size / 2}" r="${radius}"
-                    stroke-width="${strokeWidth}"
-                    stroke-dasharray="${circumference}"
-                    stroke-dashoffset="${circumference}" />
-                <circle class="progress-bar__loader"
-                    cx="${size / 2}" cy="${size / 2}" r="${radius}"
-                    stroke-width="${strokeWidth}"
-                    stroke-dasharray="${circumference / 2}, ${circumference / 2}"
-                    fill="none" />
-            </svg>
-        </div>`;
-    this.elements = {
-        root: this.container.querySelector('[data-progress-root]'),
-        svg: this.container.querySelector('.progress-bar__svg'),
-        fill: this.container.querySelector('.progress-bar__fill'),
-        loader: this.container.querySelector('.progress-bar__loader'),
-        background: this.container.querySelector('.progress-bar__background')
-    };
+        const { size, strokeWidth } = this.options;
+        const radius = (size - strokeWidth) / 2;
+        const circumference = 2 * Math.PI * radius;
+        this.container.innerHTML = `
+            <div class="progress-bar" data-progress-root>
+                <svg class="progress-bar__svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+                    <circle class="progress-bar__background"
+                        cx="${size / 2}" cy="${size / 2}" r="${radius}"
+                        stroke-width="${strokeWidth}" />
+                    <circle class="progress-bar__fill"
+                        cx="${size / 2}" cy="${size / 2}" r="${radius}"
+                        stroke-width="${strokeWidth}"
+                        stroke-dasharray="${circumference}"
+                        stroke-dashoffset="${circumference}" />
+                </svg>
+            </div>`;
+        this.elements = {
+            root: this.container.querySelector('[data-progress-root]'),
+            svg: this.container.querySelector('.progress-bar__svg'),
+            fill: this.container.querySelector('.progress-bar__fill'),
+            background: this.container.querySelector('.progress-bar__background')
+        };
 
-    this.elements.svg.style.transform = 'rotate(-90deg)';
-    this.elements.fill.style.stroke = this.options.color;
-    this.elements.loader.style.stroke = this.options.animationColor;
-    this.elements.loader.style.opacity = '0';
-
-    this.elements.loader.style.fill = 'none';
-}
+        this.elements.svg.style.transform = 'rotate(-90deg)';
+        this.elements.fill.style.stroke = this.options.color;
+    }
 
     update() {
         const { value, isAnimating, isVisible } = this.state;
@@ -68,11 +58,10 @@ class Progress {
 
         this.elements.root.style.display = isVisible ? 'block' : 'none';
 
-        this.elements.loader.style.opacity = isAnimating ? '1' : '0';
         if (isAnimating) {
-            this.elements.loader.style.animation = 'loading 3s linear infinite';
+            this.elements.fill.style.animation = 'pulse 1.5s ease-in-out infinite';
         } else {
-            this.elements.loader.style.animation = 'none';
+            this.elements.fill.style.animation = 'none';
         }
     }
 

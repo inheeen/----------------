@@ -73,33 +73,30 @@ body {
     stroke: #005BFF;
     fill: none;
     transition: stroke-dashoffset 0.3s ease;
-}
-
-.progress-bar__loader {
-    fill: none !important;
-    opacity: 0;
-    transition: opacity 0.3s ease;
     transform-origin: center;
-    transform-box: fill-box;
 }
 
-/* Анимация через data-атрибуты */
-.progress-bar[data-animating="true"] .progress-bar__loader {
-    opacity: 1;
-    animation: loading 3s linear infinite;
+/* Пульсирующая анимация для progress-bar__fill */
+.progress-bar[data-animating="true"] .progress-bar__fill {
+    animation: pulse 1.5s ease-in-out infinite;
 }
 
-.progress-bar[data-animating="false"] .progress-bar__loader {
-    opacity: 0;
+.progress-bar[data-animating="false"] .progress-bar__fill {
     animation: none;
 }
 
-@keyframes loading {
+@keyframes pulse {
     0% {
-        transform: rotate(0deg);
+        stroke-width: 8px;
+        opacity: 1;
+    }
+    50% {
+        stroke-width: 12px;
+        opacity: 0.8;
     }
     100% {
-        transform: rotate(360deg);
+        stroke-width: 8px;
+        opacity: 1;
     }
 }
 
@@ -288,7 +285,6 @@ input:checked + .control-group__slider:before {
 }
 
 /* Убираем скругление линий */
-.progress-bar__fill,
-.progress-bar__loader {
+.progress-bar__fill {
     stroke-linecap: butt;
 }
